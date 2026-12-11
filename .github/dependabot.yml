@@ -9,6 +9,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    # Bump Cargo.toml requirements too, not only Cargo.lock
+    versioning-strategy: increase
+    # Include transitive dependencies
+    allow:
+      - dependency-type: "all"
   - package-ecosystem: "nix"
     directory: "/"
     schedule:
