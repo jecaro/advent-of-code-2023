@@ -1,4 +1,4 @@
-use itertools::{Itertools, Position};
+use itertools::Itertools;
 use lib::get_args;
 use std::{
     collections::HashMap,
@@ -274,9 +274,7 @@ impl FromStr for Workflow {
 
         let mut conditions_iter = conditions_str.split(',').with_position();
         let conditions = conditions_iter
-            .take_while_ref(|(position, _)| {
-                *position != Position::Last && *position != Position::Only
-            })
+            .take_while_ref(|(position, _)| !position.is_last)
             .map(|(_, condition_str)| {
                 let condition_and_name = condition_str.split(':').collect::<Vec<&str>>();
 
